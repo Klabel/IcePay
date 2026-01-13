@@ -7,6 +7,7 @@ class Session(models.Model):
     total_spots = models.IntegerField(default=20)
     available_spots = models.IntegerField(default=20)
 
+
     def __str__(self):
         return f"{self.date} {self.time} - {self.available_spots} spots left"
 
