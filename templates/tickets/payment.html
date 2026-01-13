@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Payment</h2>
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">Booking Summary</h5>
+        <p class="card-text">Session: {{ session.date }} at {{ session.time }}</p>
+        <p class="card-text">Ticket Type: {{ ticket_type.get_name_display }}</p>
+        {% if booking_data.skates_rental %}
+        <p class="card-text">Skates Rental: Yes (+300 KZT)</p>
+        {% endif %}
+        {% if booking_data.helper_rental %}
+        <p class="card-text">Helper Rental: Yes (+300 KZT)</p>
+        {% endif %}
+        {% if ticket_type.name == 'group' %}
+        <p class="card-text">Children: {{ booking_data.child_count }}, Adults: {{ booking_data.adult_count }}</p>
+        {% endif %}
+        <hr>
+        <h4>Total: {{ total_price }} KZT</h4>
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success btn-lg w-100">Pay Now</button>
+</form>
+{% endblock %}
