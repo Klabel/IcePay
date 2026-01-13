@@ -1,18 +1,19 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Select Ticket Type</h2>
-<p>Session: {{ session.date }} at {{ session.time }}</p>
+<h2>Выберите тип билета</h2>
+<p>Сеанс: {{ session.date }} в {{ session.time }}</p>
 
 <form method="post">
     {% csrf_token %}
     <div class="mb-3">
-        <label class="form-label">Ticket Type</label>
+        <label class="form-label">Тип билета</label>
         {% for type in ticket_types %}
         <div class="form-check">
             <input class="form-check-input" type="radio" name="ticket_type" id="type_{{ type.id }}" value="{{ type.id }}" required>
             <label class="form-check-label" for="type_{{ type.id }}">
-                {{ type.get_name_display }} ({{ type.price_modifier }} KZT)
+                {% if type.name == 'child' %}Детский{% elif type.name == 'adult' %}Взрослый{% elif type.name == 'group' %}Групповой{% else %}{{ type.get_name_display }}{% endif %}
+                ({{ type.price_modifier }} ₸)
             </label>
         </div>
         {% endfor %}
@@ -22,17 +23,17 @@
         <div class="form-check">
             <input class="form-check-input" type="checkbox" name="skates_rental" id="skates_rental">
             <label class="form-check-label" for="skates_rental">
-                Rent Skates (+300 KZT)
+                Аренда коньков (+300 ₸)
             </label>
         </div>
         <div class="form-check">
             <input class="form-check-input" type="checkbox" name="helper_rental" id="helper_rental">
             <label class="form-check-label" for="helper_rental">
-                Rent Helper (+300 KZT)
+                Аренда помощника (+300 ₸)
             </label>
         </div>
     </div>
 
-    <button type="submit" class="btn btn-primary">Next</button>
+    <button type="submit" class="btn btn-primary">Далее</button>
 </form>
 {% endblock %}

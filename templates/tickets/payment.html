@@ -1,28 +1,28 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Payment</h2>
+<h2>Оплата</h2>
 <div class="card mb-3">
     <div class="card-body">
-        <h5 class="card-title">Booking Summary</h5>
-        <p class="card-text">Session: {{ session.date }} at {{ session.time }}</p>
-        <p class="card-text">Ticket Type: {{ ticket_type.get_name_display }}</p>
+        <h5 class="card-title">Итого</h5>
+        <p class="card-text">Сеанс: {{ session.date }} в {{ session.time }}</p>
+        <p class="card-text">Тип билета: {% if ticket_type.name == 'child' %}Детский{% elif ticket_type.name == 'adult' %}Взрослый{% elif ticket_type.name == 'group' %}Групповой{% else %}{{ ticket_type.get_name_display }}{% endif %}</p>
         {% if booking_data.skates_rental %}
-        <p class="card-text">Skates Rental: Yes (+300 KZT)</p>
+        <p class="card-text">Аренда коньков: Да (+300 ₸)</p>
         {% endif %}
         {% if booking_data.helper_rental %}
-        <p class="card-text">Helper Rental: Yes (+300 KZT)</p>
+        <p class="card-text">Аренда помощника: Да (+300 ₸)</p>
         {% endif %}
         {% if ticket_type.name == 'group' %}
-        <p class="card-text">Children: {{ booking_data.child_count }}, Adults: {{ booking_data.adult_count }}</p>
+        <p class="card-text">Детей: {{ booking_data.child_count }}, Взрослых: {{ booking_data.adult_count }}</p>
         {% endif %}
         <hr>
-        <h4>Total: {{ total_price }} KZT</h4>
+        <h4>К оплате: {{ total_price }} ₸</h4>
     </div>
 </div>
 
 <form method="post">
     {% csrf_token %}
-    <button type="submit" class="btn btn-success btn-lg w-100">Pay Now</button>
+    <button type="submit" class="btn btn-success btn-lg w-100">Оплатить</button>
 </form>
 {% endblock %}

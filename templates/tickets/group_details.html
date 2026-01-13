@@ -1,17 +1,17 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Group Details</h2>
+<h2>Детали группы</h2>
 <form method="post">
     {% csrf_token %}
     <div class="mb-3">
-        <label for="child_count" class="form-label">Number of Children</label>
+        <label for="child_count" class="form-label">Количество детей</label>
         <input type="number" class="form-control" id="child_count" name="child_count" value="0" min="0">
     </div>
     <div class="mb-3">
-        <label for="adult_count" class="form-label">Number of Adults</label>
+        <label for="adult_count" class="form-label">Количество взрослых</label>
         <input type="number" class="form-control" id="adult_count" name="adult_count" value="0" min="0">
     </div>
-    <button type="submit" class="btn btn-primary">Next</button>
+    <button type="submit" class="btn btn-primary">Далее</button>
 </form>
 {% endblock %}

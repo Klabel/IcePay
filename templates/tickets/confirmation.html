@@ -2,15 +2,15 @@
 
 {% block content %}
 <div class="text-center">
-    <h1 class="display-4 text-success">Booking Confirmed!</h1>
-    <p class="lead">Your booking ID is #{{ booking.id }}</p>
+    <h1 class="display-4 text-success">Бронирование подтверждено!</h1>
+    <p class="lead">Номер вашего заказа #{{ booking.id }}</p>
 
     <div class="card mx-auto" style="max-width: 400px;">
         <div class="card-body">
-            <h5 class="card-title">Ticket Details</h5>
-            <p><strong>Session:</strong> {{ booking.session.date }} {{ booking.session.time }}</p>
-            <p><strong>Type:</strong> {{ booking.ticket_type.get_name_display }}</p>
-            <p><strong>Total Paid:</strong> {{ booking.total_price }} KZT</p>
+            <h5 class="card-title">Детали билета</h5>
+            <p><strong>Сеанс:</strong> {{ booking.session.date }} {{ booking.session.time }}</p>
+            <p><strong>Тип:</strong> {% if booking.ticket_type.name == 'child' %}Детский{% elif booking.ticket_type.name == 'adult' %}Взрослый{% elif booking.ticket_type.name == 'group' %}Групповой{% else %}{{ booking.ticket_type.get_name_display }}{% endif %}</p>
+            <p><strong>Оплачено:</strong> {{ booking.total_price }} ₸</p>
 
             <div class="mt-4">
                 <!-- Placeholder for QR Code -->
@@ -20,8 +20,8 @@
     </div>
 
     <div class="mt-4">
-        <button class="btn btn-primary">Download PDF</button>
-        <a href="{% url 'session_list' %}" class="btn btn-secondary">Back to Home</a>
+        <button class="btn btn-primary">Скачать PDF</button>
+        <a href="{% url 'session_list' %}" class="btn btn-secondary">На главную</a>
     </div>
 </div>
 {% endblock %}
